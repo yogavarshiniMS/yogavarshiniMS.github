@@ -1,0 +1,73 @@
+/* Highlight Style - Subtle Dotted Line */
+.medical-term-highlight {
+  background-color: transparent;
+  /* Removed blue background */
+  border-bottom: 2px dotted #2c3e50;
+  /* Dark blue/grey dotted line */
+  color: inherit;
+  cursor: help;
+  transition: all 0.2s;
+}
+
+.medical-term-highlight:hover {
+  background-color: rgba(251, 192, 45, 0.2);
+  /* Very subtle yellow on hover only */
+  border-bottom-style: solid;
+}
+
+/* Tooltip Card */
+.medical-glossary-tooltip {
+  display: none;
+  position: absolute;
+  z-index: 10000;
+  width: 300px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  color: #333;
+  padding: 0;
+  overflow: hidden;
+}
+
+.mg-header {
+  background: #f8f9fa;
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mg-term {
+  font-weight: 700;
+  color: #2c3e50;
+  text-transform: capitalize;
+  font-size: 16px;
+}
+
+.mg-speak-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mg-speak-btn:hover {
+  background: #e9ecef;
+}
+
+.mg-content {
+  padding: 15px;
+  color: #555;
+}

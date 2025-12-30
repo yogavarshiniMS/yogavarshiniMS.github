@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Glossary Debug</title>
+    <link rel="stylesheet" href="styles/content.css">
+</head>
+
+<body>
+    <p>Testing <strong>anemia</strong> highlight.</p>
+
+    <script src="src/terms.js"></script>
+    <script src="src/content.js"></script>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                // 1. Verify highlight
+                const span = document.querySelector('.medical-term-highlight');
+                if (!span) {
+                    document.body.insertAdjacentHTML('beforeend', '<div id="result">FAIL: No highlight</div>');
+                    return;
+                }
+
+                // 2. Trigger Hover
+                span.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+
+                // 3. Check Tooltip
+                setTimeout(() => {
+                    const tooltip = document.querySelector('.medical-glossary-tooltip');
+                    if (tooltip && tooltip.style.display !== 'none') {
+                        document.body.insertAdjacentHTML('beforeend', '<div id="result">SUCCESS: Tooltip visible</div>');
+                    } else {
+                        document.body.insertAdjacentHTML('beforeend', '<div id="result">FAIL: Tooltip not found or hidden</div>');
+                    }
+                }, 500);
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

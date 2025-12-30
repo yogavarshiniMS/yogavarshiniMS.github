@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Glossary - Voice Search</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../styles/popup.css">
+    <style>
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f7f6;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            min-height: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .mic-large {
+            font-size: 3rem;
+            background: #e74c3c;
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .mic-large:hover {
+            transform: scale(1.1);
+        }
+
+        .mic-large.listening {
+            animation: pulse 1.5s infinite;
+            background: #c0392b;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(231, 76, 60, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+
+        .instruction {
+            text-align: center;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Medical Glossary</h1>
+            <p class="subtitle">Voice Search Mode</p>
+        </header>
+
+        <div style="padding: 20px;">
+            <div id="micBtnLarge" class="mic-large">🎤</div>
+            <p class="instruction" id="statusText">Click microphone to speak</p>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Transcribing..." autocomplete="off">
+                <button id="searchBtn" class="icon-btn">🔍</button>
+            </div>
+
+            <div id="resultContainer" class="result-container hidden">
+                <div id="resultImageContainer" class="result-image-container hidden">
+                    <img id="resultImage" src="" alt="Term Image">
+                </div>
+                <div class="result-header">
+                    <h2 id="termDisplay">Term</h2>
+                    <button id="audioBtn" class="audio-btn" title="Pronounce">🔊</button>
+                </div>
+                <div class="result-body">
+                    <p id="definitionDisplay">Definition goes here.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">Say "Pancreas", "Heart", "Anemia"...</div>
+    </div>
+
+    <script src="definitions.js"></script>
+    <script src="voice_search.js"></script>
+</body>
+
+</html>
